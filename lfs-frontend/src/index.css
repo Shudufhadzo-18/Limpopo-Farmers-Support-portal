@@ -1,0 +1,32 @@
+/* Why border-box: by default, padding is added ON TOP of width/height.
+   Your .auth-page is min-height: 100vh plus 1.5rem padding, so it ended up
+   taller than the screen and created the scrollbar. border-box counts
+   padding inside the height instead. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Why zero the margins: browsers give <body> an 8px margin by default.
+   That is the white frame around your photo. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* Your card text is showing in a serif font because no font is set.
+     This uses the system font, which also looks cleaner. */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Why this block: some Vite templates add a width limit and padding to #root.
+   Either one would stop the background reaching the screen edges. */
+#root {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  width: 100%;
+}

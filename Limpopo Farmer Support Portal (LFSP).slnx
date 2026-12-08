@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="lfs-frontend/lfs-frontend.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Limpopo Farmer Support Portal (LFSP)/Limpopo Farmer Support Portal (LFSP).csproj" />
+</Solution>

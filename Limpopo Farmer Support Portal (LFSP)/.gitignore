@@ -1,0 +1,11 @@
+# ---- Project specific ----
+
+# Uploaded farmer documents (ID copies etc.). Personal information, never commit.
+**/App_Data/
+
+# Frontend
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local

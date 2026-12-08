@@ -1,0 +1,6 @@
+@Limpopo_Farmer_Support_Portal__LFSP__HostAddress = http://localhost:5214
+
+GET {{Limpopo_Farmer_Support_Portal__LFSP__HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

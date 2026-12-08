@@ -1,0 +1,144 @@
+/* Shared by Login and Register. Plain CSS keeps this dependency-free for now. */
+/* .auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f3f6f1;
+    padding: 1.5rem;
+}
+
+.auth-card {
+    background: #fff;
+    width: 100%;
+    max-width: 440px;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+} */
+ .auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+
+  /* Why a gradient layered over the image: a dark tint keeps the card and
+     any text readable no matter how bright the photo is. The first value
+     in `background` is drawn on top. */
+  background:
+    linear-gradient(rgba(20, 45, 20, 0.55), rgba(20, 45, 20, 0.55)),
+    url("../../assets/Misty dawn over green crop rows.png");
+
+  /* cover: fill the screen without stretching, cropping edges if needed */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* Fallback colour shown while the image loads, or if it fails to load */
+  background-color: #2d5a27;
+}
+
+/* Slightly see-through card so the photo shows around and behind it.
+   backdrop-filter softens whatever is behind the card for readability. */
+.auth-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(4px);
+  width: 100%;
+  max-width: 440px;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+    /* Registration has more fields, so it gets a wider card. */
+    .auth-card.wide {
+        max-width: 640px;
+    }
+
+    .auth-card h1 {
+        margin: 0 0 0.25rem;
+        font-size: 1.5rem;
+        color: #2d5a27;
+    }
+
+.auth-subtitle {
+    margin: 0 0 1.5rem;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem 1rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+    /* Fields that should span both columns (address, etc.) */
+    .form-field.full {
+        grid-column: 1 / -1;
+    }
+
+    .form-field label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .form-field input,
+    .form-field select {
+        padding: 0.55rem 0.7rem;
+        border: 1px solid #c9d1c6;
+        border-radius: 6px;
+        font-size: 0.95rem;
+    }
+
+        .form-field input:focus,
+        .form-field select:focus {
+            outline: 2px solid #7fb069;
+            border-color: #7fb069;
+        }
+
+.auth-error {
+    background: #fdecea;
+    color: #a12622;
+    padding: 0.6rem 0.8rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.auth-button {
+    width: 100%;
+    margin-top: 1.25rem;
+    padding: 0.7rem;
+    background: #2d5a27;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+    .auth-button:disabled {
+        background: #9bb598;
+        cursor: not-allowed;
+    }
+
+.auth-footer {
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 560px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
