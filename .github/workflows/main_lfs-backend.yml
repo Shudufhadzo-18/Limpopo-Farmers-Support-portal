@@ -1,4 +1,4 @@
-name: Build and deploy ASP.NET Core API - lfs-backend
+name: Build and deploy LFSP Backend to Azure
 
 on:
   push:
@@ -6,9 +6,13 @@ on:
       - main
   workflow_dispatch:
 
+env:
+  DOTNET_VERSION: '10.0.x'
+  PROJECT_PATH: 'Limpopo Farmer Support Portal (LFSP)/Limpopo Farmer Support Portal (LFSP).csproj'
+
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
 
     steps:
       - name: Checkout repository
@@ -17,22 +21,25 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: ${{ env.DOTNET_VERSION }}
 
       - name: Restore dependencies
-        run: dotnet restore "Limpopo Farmer Support Portal (LFSP)/Limpopo Farmer Support Portal (LFSP).csproj"
+        run: dotnet restore "${{ env.PROJECT_PATH }}"
 
-      - name: Publish API
-        run: dotnet publish "Limpopo Farmer Support Portal (LFSP)/Limpopo Farmer Support Portal (LFSP).csproj" --configuration Release --no-restore --output ./publish
+      - name: Build project
+        run: dotnet build "${{ env.PROJECT_PATH }}" --configuration Release --no-restore
 
-      - name: Upload published API
+      - name: Publish project
+        run: dotnet publish "${{ env.PROJECT_PATH }}" --configuration Release --no-build --output ./publish
+
+      - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: backend-app
           path: ./publish
 
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     needs: build
 
     permissions:
@@ -40,7 +47,7 @@ jobs:
       contents: read
 
     steps:
-      - name: Download published API
+      - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
           name: backend-app
@@ -56,6 +63,5 @@ jobs:
       - name: Deploy to Azure Web App
         uses: azure/webapps-deploy@v3
         with:
-          app-name: lfs-backend
-          slot-name: Production
+          app-name: farmers-backend
           package: ./publish
